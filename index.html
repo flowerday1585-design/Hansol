@@ -2,7 +2,7 @@
 <html lang="ko"><head>
   <meta charset="UTF-8">
   <!-- Recalculate the two inline JavaScript hashes whenever either script changes. -->
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; object-src 'none'; form-action 'self'; script-src 'sha256-t3+0NOhwmOmiwaHCmEe2vYRXI9OEUv5157mI/kSM480=' 'sha256-vQP/ExFh+5NeyuzEltOmpAmfU7qq+fQAU1teMRVqri0=' 'self' https://esm.sh https://t1.kakaocdn.net/mapjsapi/bundle/postcode/prod/postcode.v2.js; script-src-attr 'none'; style-src 'self' 'unsafe-inline'; img-src 'self' https: data: blob:; font-src 'self' data:; connect-src   https://bmrtppizatuahnpjuren.supabase.co wss://bmrtppizatuahnpjuren.supabase.co https://api.upbit.com https://api.manana.kr; frame-src https://www.tradingview-widget.com https://postcode.map.kakao.com">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; object-src 'none'; form-action 'self'; script-src 'sha256-t3+0NOhwmOmiwaHCmEe2vYRXI9OEUv5157mI/kSM480=' 'sha256-v9Td4m4FcW0gbsvikvTcZ4BlM8VHQWMOOoKXl6zWMC4=' 'self' https://esm.sh https://t1.kakaocdn.net/mapjsapi/bundle/postcode/prod/postcode.v2.js; script-src-attr 'none'; style-src 'self' 'unsafe-inline'; img-src 'self' https: data: blob:; font-src 'self' data:; connect-src   https://bmrtppizatuahnpjuren.supabase.co wss://bmrtppizatuahnpjuren.supabase.co https://api.upbit.com https://api.manana.kr; frame-src https://www.tradingview-widget.com https://postcode.map.kakao.com">
   <meta name="referrer" content="strict-origin">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>한솔아카이브 | TCG 카드 · 포켓몬스터 카드 · 원피스 카드 · 트레이딩 카드 전문샵</title>
@@ -1586,6 +1586,13 @@ window.hansolCatalogConfig = {
       return String(value ?? "").replace(/[&<>"']/g, character => escapes[character]);
     }
 
+    function publicReturnPolicyText(value) {
+      return String(value ?? "").replace(
+        /(?:아울러,\s*저희 TCG 제품들은|수집용 카드 (?:제품|상품))[^.!?\r\n]*?단순\s*변심으로\s*인한\s*교환\s*(?:및|이나|또는)\s*환불(?:은|이)\s*(?:절대\s*)?(?:불가합니다|어렵습니다)\./g,
+        "교환·반품·환불은 반품 정책에 따르며, 법정 청약철회 권리는 보장됩니다."
+      );
+    }
+
     function showCatalogStatus(message) {
       const status = document.getElementById("catalogSyncStatus");
       status.textContent = message;
@@ -2303,7 +2310,7 @@ window.hansolCatalogConfig = {
       label.style.display = tag ? "" : "none";
       heading.textContent = title;
       heading.hidden = !title;
-      detail.textContent = description;
+      detail.textContent = entry.elementPrefix === "notice" ? publicReturnPolicyText(description) : description;
       detail.hidden = !description;
       banner.style.background = background || "";
       for (const el of [label, heading, detail]) el.style.color = color || "";
@@ -5153,7 +5160,7 @@ window.hansolCatalogConfig = {
           <div class="product-info">
             <div class="product-category">${escapeCatalogHtml(item.categoryName || '분류')}</div>
             <h2 class="product-name"><button type="button" class="product-title-open" data-click="open-product-detail" data-product-id="${item.id}">${escapeCatalogHtml(item.name)}</button></h2>
-            <p class="product-desc">${escapeCatalogHtml(item.desc || '')}</p>
+            <p class="product-desc">${escapeCatalogHtml(publicReturnPolicyText(item.desc))}</p>
             <div class="price-row">
               <span class="price-krw">${priced ? `${won(unit)}` : "가격 미정"}</span>
               ${!priced || soldOut || catalogPreview ? "" : `<span class="price-subtotal">소계 <strong id="card-total-${item.id}">${won(unit * cardQuantities[item.id])}</strong></span>`}
@@ -5209,7 +5216,7 @@ window.hansolCatalogConfig = {
       const priced = hasSalePrice(item);
       document.getElementById("detailPrice").textContent = priced
         ? `${won(buyerVatPrice(saleVatAmounts(item, item.price)))}` : "가격 미정";
-      document.getElementById("detailDescription").textContent = item.desc || "";
+      document.getElementById("detailDescription").textContent = publicReturnPolicyText(item.desc);
       const packaging = document.getElementById("detailPackaging");
       const isTradingCard = item.category === "pokemon" || item.category === "onepiece";
       const sellerAssorted = /(?:판매자|판매처)\s*(?:자체\s*)?구성|자체\s*(?:구성|제작)\s*랜덤/i.test([item.name, item.desc].join(" "));
