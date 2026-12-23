@@ -2,7 +2,7 @@
 <html lang="ko"><head>
   <meta charset="UTF-8">
   <!-- Recalculate the two inline JavaScript hashes whenever either script changes. -->
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; object-src 'none'; form-action 'self'; script-src 'sha256-C1QafG9UNefIbtmAjHtZNMtXGfrJOApVk8E5f04A/1Y=' 'sha256-FAYewokqVF2MbQbM+TObbT2hcn7bp2huaNrSAB91mic=' 'self' https://esm.sh https://t1.kakaocdn.net/mapjsapi/bundle/postcode/prod/postcode.v2.js; script-src-attr 'none'; style-src 'self' 'unsafe-inline'; img-src 'self' https: data: blob:; font-src 'self' data:; connect-src   https://bmrtppizatuahnpjuren.supabase.co wss://bmrtppizatuahnpjuren.supabase.co https://api.upbit.com https://api.manana.kr; frame-src https://www.tradingview-widget.com https://postcode.map.kakao.com">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; object-src 'none'; form-action 'self'; script-src 'sha256-C1QafG9UNefIbtmAjHtZNMtXGfrJOApVk8E5f04A/1Y=' 'sha256-ZQn8Ep3bm6MvDWa/M8KchVP/gpIClc70xTC4tinDPqs=' 'self' https://esm.sh https://t1.kakaocdn.net/mapjsapi/bundle/postcode/prod/postcode.v2.js; script-src-attr 'none'; style-src 'self' 'unsafe-inline'; img-src 'self' https: data: blob:; font-src 'self' data:; connect-src   https://bmrtppizatuahnpjuren.supabase.co wss://bmrtppizatuahnpjuren.supabase.co https://api.upbit.com https://api.manana.kr; frame-src https://www.tradingview-widget.com https://postcode.map.kakao.com">
   <meta name="referrer" content="strict-origin">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>한솔아카이브 | TCG 카드 · 포켓몬스터 카드 · 원피스 카드 · 트레이딩 카드 전문샵</title>
@@ -5469,7 +5469,7 @@ window.hansolCatalogConfig = {
       let arrowsHtml = "";
 
       if (validImgs.length > 0) {
-        imgHtml = validImgs.map((url, idx) => `<img ${"src"}="${escapeCatalogHtml(url)}" class="${idx === 0 ? 'active' : ''}" loading="lazy" alt="상품이미지" />`).join("");
+        imgHtml = validImgs.map((url, idx) => `<img ${idx === 0 ? "src" : "data-photo"}="${escapeCatalogHtml(url)}" class="${idx === 0 ? 'active' : ''}" loading="lazy" alt="상품이미지" />`).join("");
         if (validImgs.length > 1) {
           arrowsHtml = `
             <button class="thumb-arrow prev" type="button" aria-label="이전 상품 사진" data-click="previous-thumb" data-product-id="${item.id}">‹</button>
@@ -5546,7 +5546,7 @@ window.hansolCatalogConfig = {
       const item = products.find(product => product.id === itemId);
       if (!item) return;
       const thumbnails = [...document.querySelectorAll(`#card-${itemId} .product-thumb img`)];
-      detailPhotos = thumbnails.map(image => image.src);
+      detailPhotos = thumbnails.map(image => image.dataset.photo || image.src);
       detailIndex = Math.max(0, thumbnails.findIndex(image => image.classList.contains("active")));
       detailTouchStart = null;
       detailLastSwipe = -Infinity;
@@ -5625,7 +5625,10 @@ window.hansolCatalogConfig = {
       const dots = card.querySelectorAll('.thumb-dot');
 
       imgs.forEach((img, idx) => {
-        if (idx === imgIdx) img.classList.add('active');
+        if (idx === imgIdx) {
+          if (img.dataset.photo && !img.hasAttribute('src')) img.src = img.dataset.photo;
+          img.classList.add('active');
+        }
         else img.classList.remove('active');
       });
 
@@ -6192,7 +6195,10 @@ window.hansolCatalogConfig = {
     // User actions still call refreshCatalog/refreshCartState directly.
     // Only passive polling and tab-return refreshes are rate limited.
     const refreshCatalogOnReturn = throttledVisibleRefresh(refreshCatalog, 120000);
-    const refreshCartOnReturn = throttledVisibleRefresh(refreshCartState, 60000);
+    const refreshCartOnReturn = throttledVisibleRefresh(() => {
+      // A passive tick must not queue another read behind the same session's snapshot.
+      if (!cartReading || cartReadOwner !== currentUser) return refreshCartState();
+    }, 60000);
     refreshCatalogOnReturn();
     refreshCartOnReturn();
     setInterval(refreshCartOnReturn, 60000);
