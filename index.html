@@ -2,7 +2,7 @@
 <html lang="ko"><head>
   <meta charset="UTF-8">
   <!-- Recalculate the two inline JavaScript hashes whenever either script changes. -->
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; object-src 'none'; form-action 'self'; script-src 'sha256-t3+0NOhwmOmiwaHCmEe2vYRXI9OEUv5157mI/kSM480=' 'sha256-v9Td4m4FcW0gbsvikvTcZ4BlM8VHQWMOOoKXl6zWMC4=' 'self' https://esm.sh https://t1.kakaocdn.net/mapjsapi/bundle/postcode/prod/postcode.v2.js; script-src-attr 'none'; style-src 'self' 'unsafe-inline'; img-src 'self' https: data: blob:; font-src 'self' data:; connect-src   https://bmrtppizatuahnpjuren.supabase.co wss://bmrtppizatuahnpjuren.supabase.co https://api.upbit.com https://api.manana.kr; frame-src https://www.tradingview-widget.com https://postcode.map.kakao.com">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; object-src 'none'; form-action 'self'; script-src 'sha256-L2tG1uSX8o4loLbt2CRHnDHnMLUV9edTiXbbnaGZ0T8=' 'sha256-cL2syLMnSV0T8zfJKBnkl2nfGUoVXp3Sd0OdlkGhJH0=' 'self' https://esm.sh https://t1.kakaocdn.net/mapjsapi/bundle/postcode/prod/postcode.v2.js; script-src-attr 'none'; style-src 'self' 'unsafe-inline'; img-src 'self' https: data: blob:; font-src 'self' data:; connect-src   https://bmrtppizatuahnpjuren.supabase.co wss://bmrtppizatuahnpjuren.supabase.co https://api.upbit.com https://api.manana.kr; frame-src https://www.tradingview-widget.com https://postcode.map.kakao.com">
   <meta name="referrer" content="strict-origin">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>한솔아카이브 | TCG 카드 · 포켓몬스터 카드 · 원피스 카드 · 트레이딩 카드 전문샵</title>
@@ -381,6 +381,11 @@
     .shop-admin-row {white-space:pre-wrap; overflow-wrap:anywhere; padding:9px 0; border-bottom:1px solid #e5e7eb; margin-bottom:6px;}
     .shop-admin-row button {margin:6px 4px 0 0;}
     #shopAdminModal .modal-content {width:min(94vw,760px);max-width:760px;}
+    #memberTools:not([hidden]) {display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:14px}
+    #memberTools strong {margin-right:auto}
+    #changePasswordDialog {border:0;background:transparent;margin:auto;width:min(94vw,460px);max-height:94dvh;padding:0}
+    #changePasswordDialog::backdrop {background:rgba(15,23,42,.58)}
+    #changePasswordStatus {font-size:14px;color:#96360c;overflow-wrap:anywhere}
     .order-overview {display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin:8px 0;}
     .order-stat {display:grid;padding:5px 9px;color:#f8edda;background:#211b15;border-radius:8px;font-size:12px;}
     .order-stat strong {font-size:16px;color:#f4cf94;}
@@ -404,7 +409,8 @@
     .order-message:not(:empty) {color:#673c15;margin:7px 0;font-size:14px;}
     .order-notifications {border-top:1px solid #e8ddc8;margin-top:10px;padding-top:9px;}
     .order-notifications summary {cursor:pointer;font-weight:700;}
-    .order-progress {display:grid;grid-template-columns:repeat(5,1fr);padding:0;gap:4px;list-style:none;font-size:12px;}
+    .order-progress {display:grid;grid-template-columns:repeat(6,1fr);padding:0;gap:4px;list-style:none;font-size:12px;}
+    @media (max-width:560px) {.order-progress {grid-template-columns:repeat(3,1fr)}}
     .order-progress li {border-top:3px solid #e6e1d8;padding:4px 1px;text-align:center;}
     .order-progress li.order-complete {border-color:#b38745;color:#583a09;font-weight:700;}
     .order-progress li[aria-current] {background:#fbf0dc;}
@@ -732,6 +738,10 @@
   <div class="modal" id="shopAdminModal" role="dialog" aria-modal="true" aria-labelledby="shopAdminTitle">
     <div class="modal-content">
       <h3 id="shopAdminTitle"></h3>
+      <div id="memberTools" hidden>
+        <strong>내 주문 상품 · 배송 조회</strong>
+        <button type="button" class="auth-btn" data-click="change-password">비밀번호 변경</button>
+      </div>
       <div id="memberExportActions" hidden="">
         <button type="button" class="auth-btn" data-click="download-members">회원 엑셀 받기</button>
         <button type="button" class="auth-btn" data-click="update-members-file">PC 엑셀 갱신</button>
@@ -831,6 +841,22 @@
     </div>
   </div>
 
+  <dialog id="changePasswordDialog" aria-labelledby="changePasswordTitle">
+    <form id="changePasswordForm" class="modal-content" method="dialog" data-submit="change-password">
+      <h3 id="changePasswordTitle">비밀번호 변경</h3>
+      <div class="form-group"><label for="memberCurrentPassword">현재 비밀번호</label>
+        <input type="password" id="memberCurrentPassword" autocomplete="current-password" required autofocus></div>
+      <div class="form-group"><label for="memberNewPassword">새 비밀번호 (8자 이상)</label>
+        <input type="password" id="memberNewPassword" autocomplete="new-password" minlength="8" required></div>
+      <div class="form-group"><label for="memberRepeatPassword">새 비밀번호 확인</label>
+        <input type="password" id="memberRepeatPassword" autocomplete="new-password" minlength="8" required></div>
+      <p id="changePasswordStatus" role="status" aria-live="polite"></p>
+      <div class="modal-btns">
+        <button class="btn-submit" type="submit">변경 및 저장</button>
+        <button class="btn-cancel" type="button" data-click="cancel-password">취소</button>
+      </div>
+    </form>
+  </dialog>
   <div class="modal" id="withdrawModal" role="dialog" aria-modal="true" aria-labelledby="withdrawTitle">
     <div class="modal-content">
       <h3 id="withdrawTitle">회원 탈퇴</h3>
@@ -1363,6 +1389,28 @@ window.hansolCatalogConfig = {
       if (localStorage.getItem(recoveryKey) === saved) localStorage.removeItem(recoveryKey);
       if (!verified?.access_token || !verified.user?.email) throw new Error("재설정 인증 실패");
       return {token:verified.access_token,email:verified.user.email};
+    },
+    async changeMemberPassword(expectedId, currentPassword, password, stillOpen) {
+      const expired = () => Object.assign(new Error("다시 로그인해 주세요."),{code:"SESSION_CHANGED"});
+      if (!expectedId || !currentPassword || password.length < 8 || currentPassword === password) throw new Error("입력 오류");
+      const session = await getSession();
+      const active = () => stillOpen() && readActiveSession()?.userId === expectedId;
+      if (session?.userId !== expectedId || session.isAdmin || !active()) throw expired();
+      const user = await request("/auth/v1/user", {token:session.accessToken});
+      if (user?.id !== expectedId || !user.email || !active()) throw expired();
+      const fresh = await request("/auth/v1/token?grant_type=password", {
+        method:"POST",body:{email:user.email,password:currentPassword}
+      });
+      if (!fresh?.access_token) throw expired();
+      try {
+        if (fresh.user?.id !== expectedId || !active()) throw expired();
+        const updated = await request("/auth/v1/user", {
+          method:"PUT",token:fresh.access_token,body:{current_password:currentPassword,password}
+        });
+        if (updated?.id !== expectedId) throw expired();
+      } finally {
+        void request("/auth/v1/logout?scope=local",{method:"POST",token:fresh.access_token}).catch(()=>{});
+      }
     },
     async withdraw(email, password, reason, expectedId) {
       const challenge = await this.shopRpc("hansol_shop_begin_withdraw",{});
@@ -2265,7 +2313,7 @@ window.hansolCatalogConfig = {
           `;
           void refreshInquiryBadge();
         } else {
-          headerActions.innerHTML = `<button class="auth-btn" data-click="handle-logout">로그아웃</button><button class="auth-btn primary" data-click="show-shop-management-mine">내 주문·배송</button><button class="auth-btn" data-click="open-withdrawal">회원 탈퇴</button>`;
+          headerActions.innerHTML = `<button class="auth-btn" data-click="handle-logout">로그아웃</button><button class="auth-btn primary" data-click="show-shop-management-mine">마이페이지</button><button class="auth-btn" data-click="open-withdrawal">회원 탈퇴</button>`;
           adminContainer.innerHTML = "";
         }
       } else if (restoringLogin) {
@@ -2573,6 +2621,7 @@ window.hansolCatalogConfig = {
     }
 
     function clearSignedInUI() {
+      closeMemberPassword();
       stopSalesLedger();
       closeModal("salesLedgerModal");
       closeWithdrawal();
@@ -4066,10 +4115,10 @@ window.hansolCatalogConfig = {
       if (row.status === "received" && row.payment_due_at) card.append(orderElement("p",
         `입금 마감 ${shopDate.format(new Date(row.payment_due_at))} (한국시간) · 마감까지 입금 확인이 없으면 자동 취소됩니다.`,"order-message"));
       if (row.payment_expired_at) card.append(orderElement("p","입금 확인 기한이 지나 자동 취소되었습니다. 구매를 원하시면 다시 주문해 주세요.","order-message"));
-      if (customer && row.status !== "canceled") {
+      if (customer && ["received","paid","preparing","shipped","delivered"].includes(row.status)) {
         const steps = orderElement("ol",undefined,"order-progress");
-        const position = row.status === "received" ? 1 : orderStages.findIndex(([key],index) => index > 1 && key === row.status);
-        orderStages.forEach(([,label],index) => {
+        const position = row.status === "received" ? (row.reviewed_at === null ? 0 : 1) : orderStages.findIndex(([key],index) => index > 1 && key === row.status);
+        orderStages.slice(0,6).forEach(([,label],index) => {
           const step = orderElement("li",label);
           if (index <= position) step.classList.add("order-complete");
           if (index === position) step.setAttribute("aria-current","step");
@@ -4090,9 +4139,12 @@ window.hansolCatalogConfig = {
       card.append(orderElement("p",`상품 ${orderCost(row.subtotal)} · 배송비 ${orderCost(row.shipping_fee)} · 할인 ${orderCost(row.discount_amount)}`),
         orderElement("strong","총 결제금액 "+orderCost(orderTotal(row)),"order-total"));
       if (!customer) card.append(orderElement("p",[row.recipient,row.phone,row.address,row.customs ? "개인통관고유부호 "+row.customs : ""].filter(Boolean).join("\n"),"order-private"));
+      if (customer && !row.tracking && ["paid","preparing","shipped"].includes(row.status)) {
+        card.append(orderElement("p","택배사와 송장번호가 등록되면 여기에서 배송을 조회할 수 있습니다.","order-message"));
+      }
       if (row.tracking) {
         const tracking = orderElement("div",undefined,"order-actions");
-        tracking.append(orderElement("strong",`${row.carrier} · ${row.tracking}`),orderButton("송장번호 복사",() => orderCopy(row.tracking)));
+        tracking.append(orderElement("strong",`${row.carrier || "송장번호"} · ${row.tracking}`),orderButton("송장번호 복사",() => orderCopy(row.tracking)));
         const url = orderTracking(row);
         if (url) {
           const link = orderElement("a",row.carrier === defaultCarrier ? "CU 공식 배송조회" : "배송조회","auth-btn");
@@ -4163,7 +4215,8 @@ window.hansolCatalogConfig = {
       document.getElementById("testOrderTools").hidden = members || customer;
       if (!members && !customer && !selectedOrder) renderTestOrders();
       if (selectedOrder) document.getElementById("testOrderTools").hidden = true;
-      document.getElementById("shopAdminTitle").textContent = members ? "가입 회원" : customer ? "내 주문·배송 조회" : "주문 관리";
+      document.getElementById("memberTools").hidden = !customer;
+      document.getElementById("shopAdminTitle").textContent = members ? "가입 회원" : customer ? "마이페이지" : "주문 관리";
       openModal("shopAdminModal");
       let searchResultCount = null;
       try {
@@ -4708,6 +4761,58 @@ window.hansolCatalogConfig = {
         status.textContent = "입금 계좌를 저장했습니다.";
       } catch { status.textContent = "저장하지 못했습니다. 계좌번호와 관리자 로그인을 확인해 주세요."; }
       finally { button.disabled = false; }
+    }
+
+    const passwordDialog = document.getElementById("changePasswordDialog");
+    const passwordForm = document.getElementById("changePasswordForm");
+    const passwordMessage = document.getElementById("changePasswordStatus");
+    let passwordOwner = null;
+    function closeMemberPassword() {
+      passwordOwner = null;
+      passwordForm.reset();
+      passwordMessage.textContent = "";
+      if (passwordDialog.open) passwordDialog.close();
+    }
+    passwordDialog.addEventListener("cancel", event => {
+      event.preventDefault();
+      if (!passwordForm.querySelector("button").disabled) closeMemberPassword();
+    });
+    function openMemberPassword() {
+      if (!currentUser || currentUser.id === "flowerday1585" || passwordForm.querySelector("button").disabled) return;
+      passwordOwner = {id:currentUser.accountId};
+      passwordForm.reset();
+      passwordMessage.textContent = "변경 후 새 비밀번호로 다시 로그인해 주세요.";
+      passwordDialog.showModal();
+    }
+    async function saveMemberPassword(event) {
+      event.preventDefault();
+      const owner = passwordOwner;
+      const active = () => !!owner && passwordOwner === owner && passwordDialog.open && currentUser?.accountId === owner.id;
+      const controls = passwordForm.querySelectorAll("button,input");
+      if (!active() || controls[0].disabled || !passwordForm.reportValidity()) return;
+      const [old,next,repeat] = passwordForm.querySelectorAll("input");
+      if (next.value !== repeat.value || old.value === next.value || next.value.length < 8) {
+        passwordMessage.textContent = next.value !== repeat.value ? "새 비밀번호가 서로 다릅니다." : "현재와 다른 새 비밀번호를 8자 이상 입력해 주세요.";
+        (next.value !== repeat.value ? repeat : next).focus();
+        return;
+      }
+      controls.forEach(el => el.disabled = true);
+      passwordMessage.textContent = "현재 비밀번호를 확인하고 있습니다.";
+      try {
+        await catalogApi.changeMemberPassword(owner.id,old.value,next.value,active);
+        if (!active() || catalogApi.sessionAccountId() !== owner.id) return;
+        handleLogout();
+        alert("비밀번호를 변경했습니다. 새 비밀번호로 로그인해 주세요.");
+        openModal("loginModal");
+      } catch (error) {
+        if (!active()) return;
+        passwordForm.reset();
+        passwordMessage.textContent = error.authCode === "invalid_credentials" ? "현재 비밀번호가 올바르지 않습니다."
+          : error.status === 429 ? "요청이 많습니다. 잠시 후 다시 시도해 주세요."
+          : ["weak_password","same_password"].includes(error.authCode) ? "다른 새 비밀번호를 사용해 주세요."
+          : error.code === "SESSION_CHANGED" || [401,403].includes(error.status) ? "다시 로그인한 뒤 변경해 주세요."
+          : "변경 결과를 확인하지 못했습니다. 다시 로그인하거나 비밀번호 찾기를 이용해 주세요.";
+      } finally { controls.forEach(el => el.disabled = false); }
     }
 
     function openWithdrawal() {
@@ -5717,6 +5822,8 @@ window.hansolCatalogConfig = {
       "login-from-recovery": () => { closeModal('emailRecoveryModal'); openModal('loginModal'); },
       "close-email-reset": () => closeEmailReset(),
       "close-withdrawal": () => closeWithdrawal(),
+      "change-password": () => openMemberPassword(),
+      "cancel-password": () => closeMemberPassword(),
       "close-modal-withdraw-stats-modal": () => closeModal('withdrawStatsModal'),
       "search-signup-address": () => searchSignupAddress(),
       "close-signup-address-search-true": () => closeSignupAddressSearch(true),
@@ -5796,6 +5903,7 @@ window.hansolCatalogConfig = {
         "save-shop-bank": event => saveShopBank(event),
         "send-password-reset": event => sendPasswordReset(event),
         "save-email-reset": event => saveEmailReset(event),
+        "change-password": event => saveMemberPassword(event),
         "submit-withdrawal": event => submitWithdrawal(event)
       };
       for (const element of document.querySelectorAll("[data-submit]")) {
