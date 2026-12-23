@@ -2,7 +2,7 @@
 <html lang="ko"><head>
   <meta charset="UTF-8">
   <!-- Recalculate the two inline JavaScript hashes whenever either script changes. -->
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; object-src 'none'; form-action 'self'; script-src 'sha256-8qdlqQQTBAyDl2xEc8x5w5Zde36gTjuIUnvWBCEFXSw=' 'sha256-UbuA4JgKAp8JEsgxqb3VpZ28H6jO1Yx/wB6GCz6NuUA=' 'self' https://esm.sh https://t1.kakaocdn.net/mapjsapi/bundle/postcode/prod/postcode.v2.js; script-src-attr 'none'; style-src 'self' 'unsafe-inline'; img-src 'self' https: data: blob:; font-src 'self' data:; connect-src   https://bmrtppizatuahnpjuren.supabase.co wss://bmrtppizatuahnpjuren.supabase.co https://api.upbit.com https://api.manana.kr; frame-src https://www.tradingview-widget.com https://postcode.map.kakao.com">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; object-src 'none'; form-action 'self'; script-src 'sha256-C1QafG9UNefIbtmAjHtZNMtXGfrJOApVk8E5f04A/1Y=' 'sha256-FAYewokqVF2MbQbM+TObbT2hcn7bp2huaNrSAB91mic=' 'self' https://esm.sh https://t1.kakaocdn.net/mapjsapi/bundle/postcode/prod/postcode.v2.js; script-src-attr 'none'; style-src 'self' 'unsafe-inline'; img-src 'self' https: data: blob:; font-src 'self' data:; connect-src   https://bmrtppizatuahnpjuren.supabase.co wss://bmrtppizatuahnpjuren.supabase.co https://api.upbit.com https://api.manana.kr; frame-src https://www.tradingview-widget.com https://postcode.map.kakao.com">
   <meta name="referrer" content="strict-origin">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>한솔아카이브 | TCG 카드 · 포켓몬스터 카드 · 원피스 카드 · 트레이딩 카드 전문샵</title>
@@ -1520,7 +1520,11 @@ window.hansolCatalogConfig = {
     logout() {
       endSession(readSession());
     },
-    async readBanners() {
+    async readBanners(known) {
+      if(known){
+        const versions=await request('/rest/v1/hansol_banners?select=id,revision');
+        if(versions.length===known.size && versions.every(row=>known.has(row.id)&&known.get(row.id)===row.revision))return null;
+      }
       return await request('/rest/v1/hansol_banners?select=id,revision,settings');
     },
     async writeBanner(id, revision, settings) {
@@ -1643,9 +1647,11 @@ window.hansolCatalogConfig = {
     let bannerRefresh = null;
     let bannerSaving = false;
     let bannerServerReady = false;
+    let bannerVersions = null;
     function refreshBanners() {
       if (bannerRefresh || bannerSaving) return bannerRefresh || Promise.resolve();
-      bannerRefresh = window.hansolCatalog.readBanners().then(rows => {
+      bannerRefresh = window.hansolCatalog.readBanners(bannerServerReady ? bannerVersions : null).then(rows => {
+        if(rows===null)return;
         if (!['home', 'notice'].every(id => rows.some(row => row.id === id))) throw new Error('배너 초기 설정이 필요합니다.');
         const previousThreshold = stockWarningThreshold();
         for (const row of rows) {
@@ -1658,6 +1664,7 @@ window.hansolCatalogConfig = {
         syncVatBanner();
         renderBanner(banners.vat);
         bannerServerReady = true;
+        bannerVersions = new Map(rows.map(row=>[row.id,row.revision]));
         if (stockWarningThreshold() !== previousThreshold) refreshStockWarnings();
       }).catch(() => {
         bannerServerReady = false;
@@ -3554,6 +3561,22 @@ window.hansolCatalogConfig = {
     let pendingCheckout = null;
     let checkout = null;
     let checkoutBusy = false;
+    // Bind retries to a purchase attempt, independently of transport and order numbers.
+    async function checkoutAttempt(key, completed) {
+      const claim=()=>{
+        const active=localStorage.getItem(key);
+        if(completed){
+          if(active===completed)localStorage.removeItem(key);
+          return;
+        }
+        if(active)return active;
+        const attempt=crypto.randomUUID();
+        localStorage.setItem(key,attempt);
+        return attempt;
+      };
+      if(navigator.locks)return navigator.locks.request(key,claim);
+      return claim();
+    }
     async function startCheckout(productId) {
       if (checkoutBusy) return;
       const selected = productId ? [{id: productId, qty: cardQuantities[productId] || 1}] : cart;
@@ -3584,9 +3607,11 @@ window.hansolCatalogConfig = {
       if (!bank) { alert("입금 계좌 등록 후 주문을 받습니다."); return; }
       document.getElementById("checkoutBank").textContent = [bank.bank, bank.account, "예금주 " + bank.holder].join(" · ");
       const signature = lines.map(({id, qty, price}) => [id, qty, price]).sort().join("/");
-      const storageKey = "hansol_order_" + currentUser.id + "_" + signature;
-      const requestId = sessionStorage.getItem(storageKey) || crypto.randomUUID();
-      checkout = {lines, requestId, storageKey, owner};
+      const storageKey = "hansol_checkout_v2_" + owner.accountId + "_" + signature;
+      let attempt;
+      try{attempt=await checkoutAttempt(storageKey)}catch{alert("주문 중복 방지를 위해 브라우저 저장공간을 허용해 주세요.");return}
+      if(currentUser!==owner||checkoutBusy)return;
+      checkout = {lines, attempt, storageKey, owner};
       const form = document.getElementById("checkoutForm");
       form.querySelector('[type="submit"]').hidden = false;
       form.reset();
@@ -3630,13 +3655,12 @@ window.hansolCatalogConfig = {
       const order = checkout;
       checkoutBusy = button.disabled = true;
       try {
-        sessionStorage.setItem(order.storageKey, order.requestId);
-        const id = await catalogApi.shopRpc("hansol_submit_order", {
-          p_id: order.requestId, p_lines: order.lines,
+        const id = await catalogApi.shopRpc("hansol_checkout_once", {
+          p_attempt:order.attempt,p_id:crypto.randomUUID(),p_lines: order.lines,
           p_recipient: fields.get("recipient"), p_phone: fields.get("phone").trim(),
           p_address: address, p_customs: ""
         }, order.owner.accountId);
-        sessionStorage.removeItem(order.storageKey);
+        await checkoutAttempt(order.storageKey,order.attempt).catch(()=>{});
         if (currentUser !== order.owner || checkout !== order) return;
         checkout = null;
         cartReadSequence++;
@@ -3656,10 +3680,14 @@ window.hansolCatalogConfig = {
         await refreshCatalog();
       } catch (error) {
         if (currentUser !== order.owner) return;
-        if (["OUT_OF_STOCK","PRICE_CHANGED","INVALID_ORDER","EMAIL_REQUIRED"].includes(error.code)) {
-          sessionStorage.removeItem(order.storageKey);
+        if (["ORDER_CLOSED","ORDER_KEY_CONFLICT"].includes(error.code)) {
+          await checkoutAttempt(order.storageKey,order.attempt).catch(()=>{});
+          checkout=null;
+          button.hidden=true;
         }
         status.textContent = ({
+          ORDER_CLOSED:"이미 종료된 주문입니다. 마이페이지에서 내역을 확인해 주세요.",
+          ORDER_KEY_CONFLICT:"이전 요청과 배송 정보 또는 상품이 다릅니다. 마이페이지에서 먼저 주문을 확인해 주세요.",
           OUT_OF_STOCK: "재고가 변경되었습니다. 창을 닫고 수량을 다시 확인해 주세요.",
           PRICE_CHANGED: "가격이 변경되었습니다. 창을 닫고 상품을 다시 확인해 주세요.",
           INVALID_ORDER: "수량과 배송 정보를 확인해 주세요.",
@@ -4292,11 +4320,12 @@ window.hansolCatalogConfig = {
       form.append(select,rating,msg,submit,status);
       async function send(action){
         if(owner!==currentUser||submit.disabled)return;
+        if(action==="respond"&&select.value==="완료"&&existing.kind==="취소"&&!confirm("미입금 단일 품목 주문이면 주문 전체가 취소되고 재고가 복구됩니다. 입금 여부를 확인하셨습니까?"))return;
         submit.disabled=true;
         try{
           await catalogApi.shopRpc("hansol_member_service",{p_data:{...base,action,kind:select.value,state:select.value,rating:rating.value,message:msg.value.trim()}},owner.accountId);
           if(owner===currentUser&&form.isConnected)showMemberPanel(base.action==="respond"?"고객 신청·후기":select.value==="후기"?"구매 후기":"취소·교환·반품·환불",owner,base.action==="respond");
-        }catch{status.textContent="저장하지 못했습니다. 중복 신청이나 처리 상태 변경 여부를 확인해 주세요.";submit.disabled=false}
+        }catch(e){status.textContent=({REFUND_FIRST:"주문 관리에서 실제 취소·환불을 먼저 확인해 주세요.",PARTIAL_CANCEL_REVIEW:"여러 상품이 있는 주문은 개별 취소 승인으로 전체 주문을 취소할 수 없습니다."})[e.code]||"저장하지 못했습니다. 중복 신청이나 처리 상태 변경 여부를 확인해 주세요.";submit.disabled=false}
       }
       form.onsubmit=e=>{e.preventDefault();if(msg.value.trim())send(base.action)};
       if(base.action==="edit")form.append(orderButton("후기 삭제",()=>{if(confirm("이 구매 후기를 삭제할까요?"))send("remove")}));
