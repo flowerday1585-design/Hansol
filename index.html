@@ -2,7 +2,7 @@
 <html lang="ko"><head>
   <meta charset="UTF-8">
   <!-- Recalculate the two inline JavaScript hashes whenever either script changes. -->
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; object-src 'none'; form-action 'self'; script-src 'sha256-L2tG1uSX8o4loLbt2CRHnDHnMLUV9edTiXbbnaGZ0T8=' 'sha256-cL2syLMnSV0T8zfJKBnkl2nfGUoVXp3Sd0OdlkGhJH0=' 'self' https://esm.sh https://t1.kakaocdn.net/mapjsapi/bundle/postcode/prod/postcode.v2.js; script-src-attr 'none'; style-src 'self' 'unsafe-inline'; img-src 'self' https: data: blob:; font-src 'self' data:; connect-src   https://bmrtppizatuahnpjuren.supabase.co wss://bmrtppizatuahnpjuren.supabase.co https://api.upbit.com https://api.manana.kr; frame-src https://www.tradingview-widget.com https://postcode.map.kakao.com">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; object-src 'none'; form-action 'self'; script-src 'sha256-8qdlqQQTBAyDl2xEc8x5w5Zde36gTjuIUnvWBCEFXSw=' 'sha256-UbuA4JgKAp8JEsgxqb3VpZ28H6jO1Yx/wB6GCz6NuUA=' 'self' https://esm.sh https://t1.kakaocdn.net/mapjsapi/bundle/postcode/prod/postcode.v2.js; script-src-attr 'none'; style-src 'self' 'unsafe-inline'; img-src 'self' https: data: blob:; font-src 'self' data:; connect-src   https://bmrtppizatuahnpjuren.supabase.co wss://bmrtppizatuahnpjuren.supabase.co https://api.upbit.com https://api.manana.kr; frame-src https://www.tradingview-widget.com https://postcode.map.kakao.com">
   <meta name="referrer" content="strict-origin">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>한솔아카이브 | TCG 카드 · 포켓몬스터 카드 · 원피스 카드 · 트레이딩 카드 전문샵</title>
@@ -419,6 +419,71 @@
       .logo-title {white-space:normal; font-size:15px;}
       .header-actions {flex-wrap:wrap; justify-content:flex-end; max-width:160px;}
     }
+    #shopAdminModal.member-center{background:rgba(8,13,22,.65);backdrop-filter:blur(5px);padding:0}
+    #shopAdminModal.member-center .modal-content{display:grid;grid-template-columns:242px minmax(0,1fr);grid-template-rows:94px 1fr auto;grid-template-areas:"brand heading" "nav body" "tools body";width:min(1160px,96vw);max-width:none;height:min(820px,92dvh);max-height:none;padding:0;background:linear-gradient(90deg,#101722 242px,#fff 242px);color:#161e2a;text-align:left;overflow:hidden;border-radius:19px;letter-spacing:-.035em;box-shadow:0 25px 90px #0004}
+    .member-center #shopAdminTitle{grid-area:brand;align-self:center;color:#fff;margin:0;padding:6px 0 0 28px;font-size:21px;letter-spacing:-.04em}
+    .member-center #shopAdminTitle:before{content:"HANSOL  ARCHIVE";display:block;color:#e5c58f;font:600 11px Georgia,serif;letter-spacing:.19em;margin-bottom:6px}
+    .member-center #memberTools:not([hidden]){grid-area:tools;margin:0 18px 20px;border-top:1px solid #ffffff21;padding:16px 0 0}
+    .member-center #memberTools button{color:#ccd4df;background:transparent;border:none;font-size:14px}
+    .member-center #memberNav{grid-area:nav;display:flex;flex-direction:column;padding:20px 15px;gap:6px;overflow:auto}
+    .member-center #memberNav button{border:0;display:flex;gap:13px;align-items:center;background:none;color:#cdd3dd;border-radius:9px;padding:15px 14px;text-align:left;font-size:15px;letter-spacing:-.04em;font-weight:500}
+    .member-center #memberNav button:hover{background:#ffffff0d}
+    .member-center #memberNav button[aria-pressed=true]{background:#ffffff12;color:#f3d298;font-weight:700}
+    #memberNav button svg{flex-shrink:0}
+    #mcHeading{display:none}
+    .member-center #mcHeading{display:flex;grid-area:heading;align-items:center;gap:16px;margin:0 38px;border-bottom:1px solid #e8e9ec}
+    #mcHeading strong{font-size:24px;letter-spacing:-.055em}
+    #mcHeading button,.member-center #orderOverview button{border:0;background:transparent;color:#536173;display:flex;align-items:center;gap:6px;padding:8px 0;font-weight:500;font-size:14px}
+    .member-center #orderOverview{margin:0 44px 0 auto}
+    .member-center .modal-content>[data-click="close-shop-management"]{grid-area:heading;justify-self:end;align-self:center;margin-right:30px;z-index:1;font-size:0;border:none;background:none;padding:10px;color:#1a2638}
+    .member-center .modal-content>[data-click="close-shop-management"]:before{content:"×";font:28px/1 Arial}
+    .member-center #memberOrders,.member-center #memberPane{grid-area:body;overflow:auto;padding:4px 38px 26px;overscroll-behavior:contain;min-width:0}
+    .member-center #memberPane{padding-top:22px}
+    .mc-empty{text-align:center;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:clamp(26px,6vh,72px) 8px;gap:9px;line-height:1.55}
+    .mc-empty svg{color:#a37b40;margin-bottom:7px}
+    .mc-empty strong{font-size:20px}
+    .mc-empty p{font-size:15px;color:#657081;margin:0}
+    .mc-empty button.auth-btn,#memberPane .primary{background:#151e2b;color:white;border:none;margin-top:12px;border-radius:8px;min-height:43px;padding:0 24px}
+    .mc-shop{border-top:1px solid #e8e9ec;padding-top:20px;margin-top:4px}
+    .mc-shop h4{font-size:17px;margin:0 0 15px;color:#1b2430}
+    .mc-shop>div{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+    .mc-shop button{min-width:0;background:none;text-align:left;border:none;cursor:pointer;letter-spacing:-.035em;font:inherit;align-self:start;padding:0;color:inherit}
+    .mc-shop img{display:block;background:#f6f6f7;border-radius:10px;width:100%;height:clamp(94px,16vh,160px);object-fit:contain;padding:10px;transition:transform .2s}
+    .mc-shop button:hover img{transform:translateY(-3px)}
+    .mc-shop button:focus-visible,.member-center button:focus-visible{outline:3px solid #b38e50;outline-offset:2px}
+    .mc-shop span{font-size:14px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;margin:10px 0 5px;line-height:1.5;color:#465162;word-break:keep-all}
+    .mc-shop b{font-size:16px;font-variant-numeric:tabular-nums}
+    #memberPane,.member-center #shopAdminList{font-size:16px;line-height:1.65;overflow-wrap:anywhere}
+    #memberPane p{white-space:pre-wrap;margin:8px 0}
+    #memberPane button.auth-btn,.member-center .order-card .auth-btn{font-size:15px;min-height:42px;padding:8px 13px;white-space:normal}
+    .member-center .order-card,#memberPane .order-card{padding:18px;border:1px solid #e1ded6;background:white;border-radius:12px;margin-bottom:12px}
+    .member-center summary{padding:12px 0;cursor:pointer;font-weight:700}
+    .member-center details details{border-top:1px solid #ddd}
+    .mc-form,.mc-service{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;align-items:end;margin:12px 0 24px}
+    .mc-form label{color:#475267;font-size:14px;font-weight:600}
+    .mc-form input,.mc-service textarea,.mc-service select{display:block;min-width:0;width:100%;padding:12px;margin-top:6px;background:white;color:#162434;font-size:16px;border:1px solid #ccd2da;border-radius:8px}
+    .mc-service textarea{grid-column:1/-1;min-height:90px}
+    .mc-service [hidden],#memberOrders[hidden],#memberPane[hidden]{display:none!important}
+    .cart-item-description img{width:58px;height:64px;object-fit:contain;float:left;margin-right:10px}
+    @media(max-width:800px){
+      #shopAdminModal.member-center .modal-content{width:100vw;height:100dvh;border-radius:0;grid-template-columns:minmax(0,1fr);grid-template-rows:72px auto 60px 1fr;grid-template-areas:"brand" "nav" "heading" "body";background:white}
+      .member-center #shopAdminTitle{background:#101722;margin:0;padding:14px 18px;height:72px;font-size:18px}
+      .member-center #memberTools:not([hidden]){grid-area:brand;align-self:center;justify-self:end;margin:0 52px 0 0;padding:0;border:0}
+      .member-center .modal-content>[data-click="close-shop-management"]{grid-area:brand;margin-right:8px;color:white}
+      .member-center #memberNav{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;background:#101722;padding:4px 10px 14px}
+      .member-center #memberNav button{padding:8px 0;justify-content:center;gap:5px;min-height:44px;font-size:13px;white-space:normal;flex-direction:column}
+      .member-center #mcHeading{margin:0 16px}
+      #mcHeading strong{font-size:19px}
+      .member-center #orderOverview{margin-right:0}
+      .member-center #memberOrders,.member-center #memberPane{padding:8px 16px 24px}
+      .mc-form{grid-template-columns:1fr}
+      .member-center .order-card{padding:10px}
+      .member-center .order-heading small{overflow-wrap:anywhere;min-width:0}
+      .mc-shop>div{grid-template-columns:repeat(2,minmax(0,1fr))}
+      .mc-empty{padding:26px 0}
+      .mc-empty strong{font-size:18px}
+      .mc-empty p{font-size:14px}
+    }
   </style>
 
 <style>
@@ -582,18 +647,8 @@
       <section id="customerFeedback" class="customer-feedback" aria-label="고객 리뷰">
         <div class="feedback-card">
           <h2>고객 리뷰</h2>
-          <p>작성한 후기는 이 브라우저에 저장됩니다.</p>
-          <div id="reviewLogin">
-            <p>회원 로그인 후 후기를 작성하실 수 있습니다.</p>
-            <button class="auth-btn" type="button" data-click="open-modal-login-modal">로그인</button>
-          </div>
-          <form id="reviewForm" hidden="">
-            <label for="reviewMessage">후기 내용</label>
-            <textarea id="reviewMessage" maxlength="500" required="" placeholder="상품이나 구매 경험에 대한 후기를 남겨 주세요."></textarea>
-            <button class="auth-btn primary" type="submit">후기 등록</button>
-          </form>
-          <p id="reviewStatus" role="status"></p>
-          <div id="reviewList"></div>
+          <p>배송이 완료된 상품은 마이페이지의 주문 상세에서 후기를 작성할 수 있습니다.</p>
+          <button class="auth-btn" type="button" id="reviewEntry">내 구매 후기</button>
         </div>
       </section>
     </div>
@@ -739,9 +794,12 @@
     <div class="modal-content">
       <h3 id="shopAdminTitle"></h3>
       <div id="memberTools" hidden>
-        <strong>내 주문 상품 · 배송 조회</strong>
         <button type="button" class="auth-btn" data-click="change-password">비밀번호 변경</button>
       </div>
+      <div id="mcHeading"><strong></strong></div>
+      <nav id="memberNav" aria-label="주문과 회원 메뉴" hidden></nav>
+      <section id="memberPane" hidden></section>
+      <div id="memberOrders">
       <div id="memberExportActions" hidden="">
         <button type="button" class="auth-btn" data-click="download-members">회원 엑셀 받기</button>
         <button type="button" class="auth-btn" data-click="update-members-file">PC 엑셀 갱신</button>
@@ -760,6 +818,7 @@
       <div id="shopAdminList" role="status"></div>
       <button type="button" class="auth-btn" id="shopAdminPrev">이전</button>
       <button type="button" class="auth-btn" id="shopAdminNext">다음</button>
+      </div>
       <button type="button" class="auth-btn" data-click="close-shop-management">닫기</button>
     </div>
   </div>
@@ -1445,8 +1504,13 @@ window.hansolCatalogConfig = {
     countVisitors(visitorId) {
       return request("/rest/v1/rpc/hansol_visit_today", {method:"POST", body:{p_visitor:visitorId}});
     },
+    async updateShopProfile(accountId,data) {
+      const token=await requireAccessToken(accountId);
+      return request("/auth/v1/user",{method:"PUT",token,body:{data}});
+    },
     async cartSnapshot(accountId) {
       const token = accountId ? await requireAccessToken(accountId) : undefined;
+      if(token)return request("/rest/v1/rpc/hansol_member_basket",{method:"POST",body:{},token});
       return request("/rest/v1/rpc/hansol_cart_snapshot", {method:"POST", body:{}, token});
     },
     async shopRpc(name, body, accountId) {
@@ -1973,8 +2037,9 @@ window.hansolCatalogConfig = {
       if (!memberHasHolds() || !catalogRow) return;
       cart = products.flatMap(product => {
         const state = cartStock.get(product.id);
-        return stockAvailable(product) && state?.held > 0
-          ? [{id:product.id,name:product.name,price:product.price,qty:state.held,expiresAt:state.expires_at}]
+        const qty=state?.held || state?.saved;
+        return stockAvailable(product) && qty > 0
+          ? [{id:product.id,name:product.name,price:product.price,qty,expiresAt:state.expires_at}]
           : [];
       });
     }
@@ -2000,10 +2065,12 @@ window.hansolCatalogConfig = {
       const next = new Map(rows.map(row => [row.id, row]));
       if (next.size === cartStock.size && rows.every(row => {
         const previous = cartStock.get(row.id);
-        return previous?.free === row.free && previous.held === row.held && previous.expires_at === row.expires_at;
+        return previous?.free === row.free && previous.held === row.held && previous.saved===row.saved && previous.expires_at === row.expires_at;
       })) return;
       cartStock = next;
       syncMemberCart();
+      const pane=document.getElementById("memberPane");
+      if(currentUser&&!pane.hidden&&pane.dataset.page==="장바구니")basketPanel(pane);
       filterProducts();
       updateCartBadge();
       if (document.getElementById("cartModal").style.display === "flex") openCartModal();
@@ -2040,9 +2107,7 @@ window.hansolCatalogConfig = {
       cartReading = false;
       cartWriting = true;
       try {
-        const rows = await (lines.length
-          ? catalogApi.shopRpc("hansol_cart_change", {p_lines:lines}, owner.accountId)
-          : catalogApi.shopRpc("hansol_cart_clear", {}, owner.accountId));
+        const rows = await catalogApi.shopRpc("hansol_member_basket", {p_lines:lines}, owner.accountId);
         if (currentUser !== owner) return false;
         applyCartSnapshot(rows);
         return true;
@@ -2160,6 +2225,10 @@ window.hansolCatalogConfig = {
           `;
         });
         listContainer.innerHTML = html;
+        listContainer.querySelectorAll(".cart-item-description").forEach((box,i)=>{
+          const src=products.find(p=>p.id===cart[i].id)?.imgs?.find(Boolean);
+          if(src){const img=document.createElement("img");img.src=src;img.alt=cart[i].name;box.prepend(img)}
+        });
       }
       openModal('cartModal');
     }
@@ -2276,11 +2345,11 @@ window.hansolCatalogConfig = {
       document.getElementById("bannerEditButton").hidden = currentUser?.id !== "flowerday1585";
       document.getElementById("noticeBannerEditButton").hidden = document.getElementById("bannerEditButton").hidden;
       document.getElementById("vatBannerEditButton").hidden = document.getElementById("bannerEditButton").hidden;
-      const reviewForm = document.getElementById("reviewForm");
-      reviewForm.hidden = !currentUser;
-      document.getElementById("reviewLogin").hidden = Boolean(currentUser);
-      document.getElementById("reviewStatus").textContent = "";
-      if (!currentUser) reviewForm.reset();
+      document.getElementById("reviewEntry").onclick=()=>{
+        if(!currentUser)return openModal("loginModal");
+        showShopManagement("mine");
+        showMemberPanel("구매 후기",currentUser,false);
+      };
 
       const headerActions = document.getElementById("headerActions");
       const userInfoDisplay = document.getElementById("userInfoDisplay");
@@ -3521,7 +3590,7 @@ window.hansolCatalogConfig = {
       const form = document.getElementById("checkoutForm");
       form.querySelector('[type="submit"]').hidden = false;
       form.reset();
-      form.elements.recipient.value = currentUser.id === "flowerday1585" ? "" : currentUser.name;
+      form.elements.recipient.value = currentUser.id === "flowerday1585" ? "" : currentUser.profile?.shop_recipient||currentUser.name;
       const profile = currentUser.profile;
       if (profile) {
         form.elements.phone.value = profile.shop_phone ?? "";
@@ -4099,6 +4168,191 @@ window.hansolCatalogConfig = {
       panel.append(fields,notice,log); card.append(panel);
     }
 
+    function accountIcon(i,size=20){
+      const paths=["M3 7l9-5 9 5v10l-9 5-9-5z M3 7l9 5 9-5M12 12v10M7.5 4.5l9 5","M4 7h16l1 14H3L4 7z M8 9V6a4 4 0 018 0v3","M3 11h12a5 5 0 010 10H9M8 5l-6 6 6 6","M12 2l3 6.5 7 1-5 5 1 7-6-3.5-6 3.5 1-7-5-5 7-1z","M5 3h14a2 2 0 012 2v11a2 2 0 01-2 2H9l-6 4V5a2 2 0 012-2z M8 9h8M8 13h5","M16 7a4 4 0 11-8 0 4 4 0 018 0M4 21a8 7 0 0116 0","M20 10a8 8 0 10-1 7M20 4v6h-6"];
+      const ns="http://www.w3.org/2000/svg",svg=document.createElementNS(ns,"svg"),path=document.createElementNS(ns,"path");
+      for(const [key,val] of Object.entries({viewBox:"0 0 24 24",width:size,height:size,fill:"none",stroke:"currentColor","stroke-width":1.6,"stroke-linecap":"round","stroke-linejoin":"round","aria-hidden":"true"}))svg.setAttribute(key,val);
+      path.setAttribute("d",paths[i]);svg.append(path);return svg;
+    }
+    function emptyAccount(target,basket=false){
+      const empty=orderElement("div",undefined,"mc-empty");
+      empty.append(accountIcon(basket?1:0,41),orderElement("strong",basket?"장바구니가 비어 있습니다":"아직 주문 내역이 없습니다"),
+        orderElement("p",basket?"마음에 드는 상품을 담아 보세요.":"주문한 상품의 결제와 배송 상태가 여기에 표시됩니다."),
+        orderButton("상품 둘러보기",()=>{closeShopManagement();document.getElementById("productSectionsContainer").scrollIntoView({block:"start"})}));
+      target.replaceChildren(empty);
+      const items=products.filter(p=>stockAvailable(p)&&p.imgs?.find(Boolean)).slice(0,4);
+      if(!items.length||catalogPreview)return;
+      const shop=orderElement("section",undefined,"mc-shop"),grid=orderElement("div");
+      shop.append(orderElement("h4","한솔아카이브 컬렉션"),grid);
+      for(const item of items){
+        const button=orderButton("",()=>{closeShopManagement();openProductDetail(item.id)});
+        button.className="";
+        const img=orderElement("img");img.src=item.imgs.find(Boolean);img.alt="";
+        button.append(img,orderElement("span",item.name),orderElement("b",won(item.price)));grid.append(button);
+      }
+      target.append(shop);
+    }
+    function memberNav(customer,members) {
+      const heading=document.getElementById("mcHeading");
+      heading.firstElementChild.textContent="주문 · 배송 조회";
+      const overview=document.getElementById("orderOverview");
+      if(customer)heading.append(overview);
+      else document.getElementById("shopAdminList").before(overview);
+      document.getElementById("memberOrders").scrollTop=0;
+      const modal=document.getElementById("shopAdminModal");
+      modal.classList.toggle("member-center",customer);
+      const nav=document.getElementById("memberNav");
+      nav.replaceChildren();
+      nav.hidden=members;
+      document.getElementById("memberPane").replaceChildren();
+      document.getElementById("memberPane").hidden=true;
+      document.getElementById("memberOrders").hidden=false;
+      if(members) return;
+      const owner=currentUser;
+      const pages=customer?["주문·배송","장바구니","취소·교환·반품·환불","구매 후기","상품 문의","회원정보·배송지"]:["주문 관리","고객 신청·후기"];
+      pages.forEach((name,i)=>{
+        const btn=orderButton(name,()=>{
+          if(currentUser!==owner)return;
+          if(!i) return showShopManagement(customer?"mine":"orders");
+          showMemberPanel(name,owner,!customer);
+        });
+        if(customer){
+          btn.textContent=["주문·배송","장바구니","취소·교환·반품","구매 후기","상품 문의","회원정보·배송지"][i];
+          btn.dataset.page=name;btn.prepend(accountIcon(i));
+        }
+        btn.setAttribute("aria-pressed",String(!i));
+        nav.append(btn);
+      });
+    }
+    function basketPanel(pane){
+      pane.replaceChildren();
+      for(const line of cart){
+        const product=products.find(x=>x.id===line.id);
+        const block=orderElement("div",undefined,"order-product");
+        const photo=product?.imgs?.find(Boolean);
+        if(photo){const img=orderElement("img");img.src=photo;img.alt=line.name;block.append(img)}
+        block.append(orderElement("strong",line.name),orderElement("span",won(line.price)+" × "+line.qty+"개　"+won(line.price*line.qty)));
+        pane.append(block);
+      }
+      if(cart.length){
+        const total=cartVatAmounts(cart).total;
+        const {shipping_fee:fee,free_shipping_threshold:limit}=shippingSettings||{};
+        const shipping=Number.isFinite(fee)?(Number.isFinite(limit)&&total>=limit?0:fee):null;
+        pane.append(orderElement("p","상품 "+won(total)+" · 배송비 "+(shipping===null?"주문 재개 시 안내":won(shipping))),
+          orderElement("strong",shipping===null?"상품 합계 "+won(total):"합계 "+won(total+shipping),"order-total"),
+          orderElement("p","재고 예약은 10분 후 종료됩니다. 저장된 상품은 주문 시 재고를 다시 확인합니다."));
+      }else return emptyAccount(pane,true);
+      pane.append(orderButton("장바구니 열기",()=>{closeShopManagement();openCartModal()}));
+    }
+    function profilePanel(pane,owner){
+      const form=orderElement("form",undefined,"mc-form");
+      const info=owner.profile||{};
+      for(const [key,label,max] of [["shop_name","회원 이름",40],["shop_recipient","받는 분",40],["shop_phone","휴대전화",15],["shop_postal_code","우편번호",5],["shop_addr","기본 배송지",200],["shop_addr_detail","상세 주소",100]]){
+        const field=orderElement("input"),wrap=orderElement("label",label);
+        field.name=key;field.maxLength=max;field.required=!["shop_addr_detail","shop_postal_code"].includes(key);
+        field.value=info[key]??(key==="shop_recipient"?info.shop_name||"":"");
+        if(key==="shop_postal_code")field.pattern="[0-9]{5}";
+        wrap.append(field);form.append(wrap);
+      }
+      const submit=orderElement("button","변경사항 저장","auth-btn primary"),note=orderElement("p");
+      note.setAttribute("role","status");
+      form.append(submit,note);
+      form.onsubmit=async event=>{
+        event.preventDefault();
+        if(owner!==currentUser||submit.disabled)return;
+        const data=Object.fromEntries([...new FormData(form)].map(([k,v])=>[k,v.trim()]));
+        data.shop_phone=data.shop_phone.replace(/[ -]/g,"");
+        if(!/^010[0-9]{8}$/.test(data.shop_phone)||!data.shop_name||!data.shop_recipient||data.shop_addr.length<5){
+          note.textContent="이름과 받는 분, 휴대전화 11자리, 배송지 5자 이상을 확인해 주세요.";return;
+        }
+        submit.disabled=true;
+        try{
+          const user=await catalogApi.updateShopProfile(owner.accountId,data);
+          if(owner!==currentUser||user.id!==owner.accountId)return;
+          owner.profile=user.user_metadata;owner.name=owner.profile.shop_name;
+          note.textContent="저장했습니다. 다음 주문부터 적용됩니다.";
+        }catch{note.textContent="저장하지 못했습니다. 로그인 상태를 확인해 주세요."}
+        finally{submit.disabled=false}
+      };
+      pane.append(form,orderButton("회원 탈퇴",()=>{closeShopManagement();openWithdrawal()}));
+    }
+    function serviceForm(parent,owner,options,base,existing){
+      const form=orderElement("form",undefined,"mc-service");
+      const select=orderElement("select");select.setAttribute("aria-label","신청 또는 처리 구분");
+      for(const label of options)select.append(orderElement("option",label));
+      const rating=orderElement("select");rating.setAttribute("aria-label","후기 별점");
+      for(let i=5;i;i--){const opt=orderElement("option","★".repeat(i));opt.value=String(i);rating.append(opt)}
+      rating.value=String(existing?.rating||5);
+      select.onchange=()=>{rating.hidden=select.value!=="후기"};select.onchange();
+      const msg=orderElement("textarea");msg.required=true;msg.maxLength=1500;
+      msg.placeholder=base.action==="respond"?"처리 결과를 입력하세요. 실제 환불과 재고 처리는 주문 관리에서 진행합니다.":"신청 사유 또는 후기 · 개인정보는 입력하지 마세요.";
+      msg.value=base.action==="edit"?existing.message:"";
+      const submit=orderElement("button",base.action==="new"?"등록":"저장","auth-btn primary");
+      const status=orderElement("p");status.setAttribute("role","status");
+      form.append(select,rating,msg,submit,status);
+      async function send(action){
+        if(owner!==currentUser||submit.disabled)return;
+        submit.disabled=true;
+        try{
+          await catalogApi.shopRpc("hansol_member_service",{p_data:{...base,action,kind:select.value,state:select.value,rating:rating.value,message:msg.value.trim()}},owner.accountId);
+          if(owner===currentUser&&form.isConnected)showMemberPanel(base.action==="respond"?"고객 신청·후기":select.value==="후기"?"구매 후기":"취소·교환·반품·환불",owner,base.action==="respond");
+        }catch{status.textContent="저장하지 못했습니다. 중복 신청이나 처리 상태 변경 여부를 확인해 주세요.";submit.disabled=false}
+      }
+      form.onsubmit=e=>{e.preventDefault();if(msg.value.trim())send(base.action)};
+      if(base.action==="edit")form.append(orderButton("후기 삭제",()=>{if(confirm("이 구매 후기를 삭제할까요?"))send("remove")}));
+      parent.append(form);
+    }
+    async function showMemberPanel(name,owner,admin){
+      const seq=++managementGeneration;
+      const pane=document.getElementById("memberPane");
+      document.getElementById("memberOrders").hidden=true;
+      document.getElementById("orderOverview").replaceChildren();
+      document.querySelector("#mcHeading strong").textContent=name;
+      pane.scrollTop=0;
+      for(const btn of document.querySelectorAll("#memberNav button"))btn.setAttribute("aria-pressed",String((btn.dataset.page||btn.textContent)===name));
+      pane.hidden=false;pane.dataset.page=name;pane.replaceChildren();
+      if(name==="장바구니"){basketPanel(pane);void refreshCartState();return}
+      if(name==="회원정보·배송지")return profilePanel(pane,owner);
+      if(name==="상품 문의"){
+        pane.append(orderButton("문의 작성",()=>{closeShopManagement();openInquiry()}),orderButton("내 문의와 답변",()=>{closeShopManagement();openInquiryInbox(0,true)}));return;
+      }
+      pane.textContent="내역을 불러오는 중입니다.";
+      try{
+        const rows=await catalogApi.shopRpc("hansol_member_service",{p_data:{action:"list",admin}},owner.accountId);
+        if(owner!==currentUser||seq!==managementGeneration)return;
+        pane.replaceChildren();
+        for(const r of rows){
+          if(!admin&&(r.kind==="후기")!==(name==="구매 후기"))continue;
+          const card=orderElement("article",undefined,"order-card");
+          const item=products.find(x=>String(x.id)===r.product);
+          card.append(orderElement("strong",r.kind+" · "+r.state+"　"+(item?.name||"상품 "+r.product)),orderElement("p",shopDate.format(new Date(r.created_at))+" · 주문번호 "+r.order_id),
+           orderElement("p","★".repeat(r.rating||0)+" "+r.message));
+          if(r.reply)card.append(orderElement("p","답변　"+r.reply,"order-message"));
+          const ref={id:r.id,revision:r.revision};
+          if(admin){
+            card.append(orderButton("해당 주문 보기",()=>showShopManagement("orders",0,r.order_id)));
+            if(["접수","처리 중"].includes(r.state))serviceForm(card,owner,["처리 중","완료","반려"],{...ref,action:"respond"},r);
+          }else if(r.kind==="후기")serviceForm(card,owner,["후기"],{...ref,action:"edit"},r);
+          pane.append(card);
+        }
+        if(!pane.childElementCount)pane.append(orderElement("p",admin?"접수된 내역이 없습니다.":name==="구매 후기"?"작성한 후기가 없습니다. 배송 완료된 상품의 주문 상세에서 작성할 수 있습니다.":"신청 내역이 없습니다. 주문 상세에서 상품별로 신청할 수 있습니다."));
+        pane.append(orderButton("목록 갱신",()=>showMemberPanel(name,owner,admin)));
+      }catch{if(seq===managementGeneration)pane.textContent="내역을 불러오지 못했습니다. 잠시 후 다시 시도해 주세요."}
+    }
+    function orderDetails(card,row,owner){
+      const panel=orderElement("details");
+      panel.append(orderElement("summary","주문 상세 · 신청 및 후기"));
+      panel.append(orderElement("p","결제수단　"+(row.payment_method||(row.payment_due_at?"무통장 입금":"기록 없음"))));
+      if(row.address)panel.append(orderElement("p",[row.recipient,row.phone,row.address].filter(Boolean).join(" ")));
+      const options=({received:["취소"],paid:["취소","환불"],preparing:["취소","환불"],shipped:["교환","반품","환불"],delivered:["후기","교환","반품","환불"]})[row.status];
+      if(options)for(const line of row.lines){
+        const section=orderElement("details");
+        section.append(orderElement("summary",orderLineName(line)));
+        serviceForm(section,owner,options,{action:"new",order:row.id,product:String(line.id)});
+        panel.append(section);
+      }
+      card.append(panel);
+    }
     function renderOrderCard(card, row, customer, generation, selectedOrder) {
       card.className = "order-card";
       card.dataset.orderId = row.id;
@@ -4156,6 +4410,8 @@ window.hansolCatalogConfig = {
         }
         card.append(tracking);
       }
+      if(customer)orderDetails(card,row,currentUser);
+      else if(row.payment_method||row.payment_due_at)card.append(orderElement("p","결제수단　"+(row.payment_method||"무통장 입금")));
       if (customer) card.append(orderButton("문의하기",() => { closeShopManagement(); openInquiry(); }));
       else { orderControls(card,row,generation,selectedOrder); orderNotificationTools(card,row); }
     }
@@ -4177,6 +4433,9 @@ window.hansolCatalogConfig = {
     let orderPage = 0;
     let lastOrderFilterKey = null;
     function closeShopManagement() {
+      document.getElementById("memberPane").replaceChildren();
+      document.getElementById("memberPane").hidden=true;
+      document.getElementById("memberNav").replaceChildren();
       managementGeneration++;
       document.getElementById("shopAdminList").replaceChildren();
       document.getElementById("orderOverview").replaceChildren();
@@ -4215,6 +4474,7 @@ window.hansolCatalogConfig = {
       document.getElementById("testOrderTools").hidden = members || customer;
       if (!members && !customer && !selectedOrder) renderTestOrders();
       if (selectedOrder) document.getElementById("testOrderTools").hidden = true;
+      memberNav(customer,members);
       document.getElementById("memberTools").hidden = !customer;
       document.getElementById("shopAdminTitle").textContent = members ? "가입 회원" : customer ? "마이페이지" : "주문 관리";
       openModal("shopAdminModal");
@@ -4223,7 +4483,7 @@ window.hansolCatalogConfig = {
         const [rows, canRemoveMember, overview] = await Promise.all([
           selectedOrder ? catalogApi.shopRpc("hansol_shop_order_by_id",{p_id:selectedOrder})
             : members ? catalogApi.shopRpc("hansol_verified_member_directory", {p_offset: page * size})
-            : customer ? catalogApi.shopRpc("hansol_my_orders_v2", {p_offset: page * size})
+            : customer ? catalogApi.shopRpc("hansol_member_orders", {p_offset: page * size},owner.accountId)
             : orderFilterActive ? (async () => {
               const allOrders = [];
               for (let offset = 0; ; offset += 50) {
@@ -4267,10 +4527,15 @@ window.hansolCatalogConfig = {
             orderOverview.append(stat);
           }
         }
-        if (!members) orderOverview.append(orderButton("새로고침",() => showShopManagement(tab,0,selectedOrder)));
+        if (!members) {
+          const refresh=orderButton("새로고침",() => showShopManagement(tab,0,selectedOrder));
+          if(customer)refresh.prepend(accountIcon(6,16));
+          orderOverview.append(refresh);
+        }
         if (selectedOrder) orderOverview.append(orderButton("전체 주문",() => showShopManagement("orders",-orderPage)));
         list.replaceChildren();
         if (!rows.length) list.textContent = members ? "이메일 인증을 완료한 가입 회원이 없습니다." : "표시할 주문이 없습니다.";
+        if(customer&&!rows.length&&page===0)emptyAccount(list);
         let deadlines = new Map();
         if (!members && rows.length) {
           try {
@@ -4887,67 +5152,6 @@ window.hansolCatalogConfig = {
       "제품 상태 가이드", "고객 리뷰", "결제 방법", "쿠폰 약관", "회사 소개"
     ];
     let selectedPolicy = 0;
-    const reviewKey = "hansol_customer_reviews";
-
-    function readCustomerReviews() {
-      try {
-        const reviews = JSON.parse(localStorage.getItem(reviewKey) || "[]");
-        return Array.isArray(reviews) ? reviews : [];
-      } catch {
-        return [];
-      }
-    }
-
-    function renderCustomerReviews() {
-      const list = document.getElementById("reviewList");
-      const reviews = readCustomerReviews();
-      list.replaceChildren();
-      if (!reviews.length) {
-        const empty = document.createElement("p");
-        empty.textContent = "아직 등록된 리뷰가 없습니다.";
-        list.append(empty);
-      }
-      reviews.forEach(review => {
-        const entry = document.createElement("article");
-        entry.className = "feedback-review";
-        const date = document.createElement("time");
-        date.dateTime = review.date;
-        date.textContent = new Date(review.date).toLocaleDateString("ko-KR", { timeZone: "Asia/Seoul" });
-        const content = document.createElement("p");
-        content.textContent = review.message;
-        entry.append(date, content);
-        list.append(entry);
-      });
-    }
-
-    function setupCustomerFeedback() {
-      const form = document.getElementById("reviewForm");
-      const status = document.getElementById("reviewStatus");
-      form.addEventListener("submit", event => {
-        event.preventDefault();
-        if (!currentUser) return;
-        const field = document.getElementById("reviewMessage");
-        const message = field.value.trim();
-        if (!message || message.length > 500) {
-          status.textContent = "후기 내용을 1~500자로 입력해 주세요.";
-          return;
-        }
-        try {
-          const reviews = readCustomerReviews();
-          reviews.unshift({ message, date: new Date().toISOString() });
-          localStorage.setItem(reviewKey, JSON.stringify(reviews));
-        } catch {
-          status.textContent = "후기를 저장하지 못했습니다. 브라우저 저장공간을 확인해 주세요.";
-          return;
-        }
-        form.reset();
-        status.textContent = "후기를 등록했습니다.";
-        renderCustomerReviews();
-      });
-
-      renderCustomerReviews();
-    }
-
     function renderPolicyLinks() {
       const nav = document.getElementById("footerPolicies");
       policyTitles.forEach((title, index) => {
@@ -5942,7 +6146,7 @@ window.hansolCatalogConfig = {
     // 실행 시작
     document.getElementById("searchInput").addEventListener("input", filterProducts);
     renderPolicyLinks();
-    setupCustomerFeedback();
+
     updateUI();
     void restoreSignedInUI().then(() => { openOrderManagementFromLink(); openInquiryInboxFromLink(); });
     window.addEventListener("hansol-session-ended", clearSignedInUI);
